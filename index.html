@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Nadya 💜</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f3e8ff 0%, #e2cff7 50%, #d4b8f5 100%);
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Efek bunga lavender jatuh */
+        .bunga {
+            position: absolute;
+            font-size: 20px;
+            animation: jatuh linear infinite;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        @keyframes jatuh {
+            0% { transform: translateY(-30px) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .wadah {
+            max-width: 700px;
+            margin: 40px auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .kartu {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 45px 35px;
+            box-shadow: 0 12px 45px rgba(160, 110, 200, 0.25);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            transform: translateY(60px) scale(0.9);
+            opacity: 0;
+            animation: munculMulus 1s forwards;
+        }
+
+        @keyframes munculMulus {
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            color: #8b5cf6;
+            text-align: center;
+            font-size: 2.1rem;
+            margin-bottom: 12px;
+            animation: cahaya 2.5s infinite alternate;
+        }
+
+        @keyframes cahaya {
+            from { text-shadow: 0 0 8px #c4b5fd; }
+            to { text-shadow: 0 0 20px #a78bfa, 0 0 30px #8b5cf6; }
+        }
+
+        .sub-judul {
+            text-align: center;
+            color: #9d7cd8;
+            margin-bottom: 35px;
+            font-style: italic;
+            font-size: 1.05rem;
+        }
+
+        .isi-pesan {
+            color: #5b4382;
+            font-size: 1.1rem;
+            line-height: 1.85;
+            margin-bottom: 25px;
+        }
+
+        .isi-pesan p {
+            margin-bottom: 18px;
+            transform: translateX(-30px);
+            opacity: 0;
+            animation: geserMasuk 0.9s forwards;
+        }
+
+        @keyframes geserMasuk {
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Jeda tiap paragraf biar muncul satu-satu */
+        .isi-pesan p:nth-child(1) { animation-delay: 0.6s; }
+        .isi-pesan p:nth-child(2) { animation-delay: 0.9s; }
+        .isi-pesan p:nth-child(3) { animation-delay: 1.2s; }
+        .isi-pesan p:nth-child(4) { animation-delay: 1.5s; }
+        .isi-pesan p:nth-child(5) { animation-delay: 1.8s; }
+        .isi-pesan p:nth-child(6) { animation-delay: 2.1s; }
+
+        .emosi {
+            font-size: 2.2rem;
+            text-align: center;
+            margin: 25px 0;
+            animation: goyang 1.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes goyang {
+            from { transform: rotate(-8deg); }
+            to { transform: rotate(8deg); }
+        }
+
+        .salam-akhir {
+            background: rgba(216, 187, 253, 0.35);
+            border-radius: 18px;
+            padding: 22px;
+            margin-top: 35px;
+            border-left: 6px solid #a78bfa;
+        }
+
+        .salam-akhir p {
+            color: #634694;
+            font-weight: 500;
+        }
+
+        .tombol {
+            display: block;
+            width: fit-content;
+            margin: 35px auto 0;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 22px rgba(139, 92, 246, 0.35);
+            border: none;
+            cursor: pointer;
+        }
+
+        .tombol:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(109, 65, 220, 0.45);
+        }
+
+        .kaki {
+            text-align: center;
+            margin-top: 35px;
+            color: #8b5cf6;
+            font-size: 0.95rem;
+            opacity: 0;
+            animation: munculMulus 1s forwards;
+            animation-delay: 2.7s;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        // Buat efek bunga lavender jatuh otomatis
+        const jumlahBunga = 12;
+        const simbolBunga = ['🌸', '🌾', '💜', '✨', '🌷'];
+        
+        for(let i = 0; i < jumlahBunga; i++) {
+            let bunga = document.createElement('div');
+            bunga.classList.add('bunga');
+            bunga.innerHTML = simbolBunga[Math.floor(Math.random() * simbolBunga.length)];
+            bunga.style.left = Math.random() * 100 + '%';
+            bunga.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            bunga.style.animationDelay = -(Math.random() * 8) + 's';
+            document.body.appendChild(bunga);
+        }
+
+        // Efek klik muncul bintang/hati
+        document.addEventListener('click', function(e) {
+            let efek = document.createElement('div');
+            efek.innerHTML = ['💜', '✨', '🌟', '💫'][Math.floor(Math.random()*4)];
+            efek.style.position = 'fixed';
+            efek.style.left = e.clientX + 'px';
+            efek.style.top = e.clientY + 'px';
+            efek.style.fontSize = '24px';
+            efek.style.pointerEvents = 'none';
+            efek.style.zIndex = '999';
+            efek.style.animation = 'naikHilang 1.2s forwards';
+            document.body.appendChild(efek);
+
+            setTimeout(() => efek.remove(), 1200);
+        });
+
+        // Tambah gaya animasi klik
+        let gayaTambah = document.createElement('style');
+        gayaTambah.textContent = `
+            @keyframes naikHilang {
+                0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+                100% { transform: translateY(-60px) scale(0) rotate(180deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(gayaTambah);
+    </script>
+
+    <div class="wadah">
+        <div class="kartu">
+            <h1>💌 Buat Nadya 💌</h1>
+            <p class="sub-judul">Kenangan masa awal SMP yang nggak terlupakan</p>
+
+            <div class="isi-pesan">
+                <p>Woi Nadya! Aku masih ingat banget aib mu lho 😭! Pas awal kelas 7 dulu, baru pertama kali aku lihat kau nangis karena Marvel di depan bareng Simamora itu, masih kebayang terus di ingatan aku!</p>
+
+                <p>Terus aku juga nggak lupa kau suka sama Abang yang rambutnya gondrong itu kan? 😭 Lucu banget deh tingkah kita dulu!</p>
+
+                <p>Terus yang paling bikin aku kaget itu pas kau dating the same fra wkwk, tapi seru juga kok!</p>
+
+                <p>Pokoknya asik banget kawanan sama kau, kita sefrekuensi lah ya, cocok banget dari dulu!</p>
+
+                <p>Gimana kabar kau sekarang? Sehat kan? Moga aja kau selalu sehat dan baik-baik saja ya!</p>
+
+                <p>Aku cuman mau bilang itu aja sih, sebenernya cuma mau nyoba-nyoba loading doang biar terbiasa bikinnya aja kok 😭</p>
+            </div>
+
+            <div class="emosi">🥰💜✨</div>
+
+            <div class="salam-akhir">
+                <p>Ya udah lah bye, stay safe ya Nadya! Jaga diri baik-baik selalu ya! 👋💜</p>
+            </div>
+
+            <button class="tombol" onclick="alert('Pesan terkirim aman ke hati Nadya! 💜✨'); return false;">Kirim Pesan Ini 💌</button>
+        </div>
+
+        <div class="kaki">
+            Dibuat khusus dengan penuh kenangan & warna ungu ✨
+        </div>
+    </div>
+
+</body>
+</html>
